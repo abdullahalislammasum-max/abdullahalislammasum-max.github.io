@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Baloo;font-weight:700;src:url(fonts/baloo-da-2-bengali-700-normal.woff2);unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D}
+@font-face{font-family:Baloo;font-weight:700;src:url(fonts/baloo-da-2-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
+@font-face{font-family:Baloo;font-weight:800;src:url(fonts/baloo-da-2-bengali-800-normal.woff2);unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D}
+@font-face{font-family:Baloo;font-weight:800;src:url(fonts/baloo-da-2-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
+@font-face{font-family:Hind;src:url(fonts/hind-siliguri-bengali-600-normal.woff2);unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D}
+@font-face{font-family:Hind;src:url(fonts/hind-siliguri-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;background:#0b2545;font-family:Baloo;color:#fff;position:relative;overflow:hidden}
+.b{position:absolute;border-radius:50%;background:#123a69}
+.pill{position:absolute;left:56px;top:48px;background:#1fa855;font-weight:700;font-size:32px;line-height:1;padding:19px 32px 13px;border-radius:40px}
+h1{position:absolute;left:56px;top:120px;width:968px;height:240px;display:flex;flex-direction:column;justify-content:center;font-weight:700;font-size:56px;line-height:1.16}
+h1 span{margin-bottom:12px}h1 b{font-weight:800;color:#f2b134;line-height:1.12;white-space:nowrap}h1 span{white-space:nowrap}
+.pic{position:absolute;left:0;top:376px;width:1080px;height:720px;border-top:10px solid #f2b134;overflow:hidden}.pic svg,.pic img{width:1080px;height:720px;display:block;object-fit:cover}
+.cap{position:absolute;right:24px;bottom:20px;background:#0b2545cc;font:600 26px Hind;padding:8px 20px;border-radius:24px}
+.foot{position:absolute;left:0;bottom:0;width:1080px;height:254px;background:#1fa855;border-top:10px solid #f2b134}
+.logo{position:absolute;left:40px;top:24px;width:318px;height:138px;background:#fff;border-radius:20px;padding:5px 12px}.logo img{width:294px;height:128px;object-fit:contain}
+.ph{position:absolute;left:392px;top:42px;width:92px;height:92px}.n{position:absolute;left:506px;top:30px}.n i{font:600 30px/1 Hind;display:block}.n strong{display:block;font-weight:800;font-size:72px;line-height:1.1;margin-top:4px;white-space:nowrap}
+.sv{position:absolute;left:0;bottom:0;width:1080px;height:62px;background:#0b2545;display:flex;justify-content:space-around;align-items:center;padding:7px 36px 0;font-weight:700;font-size:31px}.sv u{color:#f2b134;text-decoration:none}
+</style><div class="b" style="width:620px;height:620px;right:-210px;top:-260px;opacity:.55"></div><div class="b" style="width:330px;height:330px;right:-70px;top:-120px;opacity:.8"></div>
+<div class="pill" id="pill"></div><h1><span id="a"></span><b id="h"></b></h1><div class="pic" id="pic"></div>
+<div class="foot"><div class="logo"><img src="logo.png"></div><svg class="ph" viewBox="0 0 84 84"><circle cx="42" cy="42" r="42" fill="#fff"/><path d="M30 22l7 2 3 11-5 4q4 9 12 13l5-5 10 4 1 7q-2 6-9 6Q31 61 23 34q-1-9 7-12z" fill="#1fa855"/></svg><div class="n"><i>কল বা WhatsApp করুন</i><strong>০১৮৭৩৪১৬৫০৫</strong></div><div class="sv">এয়ার টিকিট<u>•</u>বাস টিকিট<u>•</u>হোটেল বুকিং<u>•</u>ট্যুর<u>•</u>ভিসা</div></div>
+<script src="scenes.js"></script><script src="job.js"></script><script>
+const $=i=>document.getElementById(i);$('pill').textContent=JOB.pill;$('a').textContent=JOB.line1;$('h').textContent=JOB.line2;
+$('pic').innerHTML=JOB.photo?`<img src="photos/${JOB.photo}" style="object-position:${JOB.focus||'50% 50%'}">${JOB.caption?`<div class="cap">${JOB.caption}</div>`:''}`:`<svg viewBox="0 0 1080 720">${SCENES[JOB.scene](JOB)}</svg>`;
+document.fonts.ready.then(()=>{for(const[e,m]of[['h',118],['a',60]]){let s=m;const n=$(e);n.style.alignSelf='flex-start';do n.style.fontSize=s+'px';while(n.offsetWidth>968&&(s-=2)>20)}document.title='ok'});
+</script>
